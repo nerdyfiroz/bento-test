@@ -47,15 +47,19 @@ export function SupportChat() {
   const [client] = useState(createClient);
   return (
     <AiConnectProvider client={client} locale="en">
-      <AiChatPanel
+      {/* The panel launcher is inline by design, so pin it as a floating
+          button; the panel itself is position: fixed and unaffected. */}
+      <div className="fixed bottom-5 right-5 z-[60]">
+        <AiChatPanel
         system={SYSTEM_PROMPT}
         title="BentoFlow assistant"
         intro="Ask me how BentoFlow works. Answers run on your own AI account."
         placeholder="Ask about BentoFlow..."
         suggestions={SUGGESTIONS}
-        launcherLabel="Ask AI"
-        credit
-      />
+          launcherLabel="Ask AI"
+          credit
+        />
+      </div>
     </AiConnectProvider>
   );
 }
