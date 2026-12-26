@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@tensorpass/aiconnect": "^0.1.27",
+    "@tensorpass/aiconnect-react": "^0.1.27",
     "lucide-react": "^0.468.0",
     "next": "15.3.3",
     "react": "^19.0.0",
