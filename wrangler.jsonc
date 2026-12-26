@@ -1,0 +1,14 @@
+{
+  // BentoFlow is a fully static Next.js export (output: "export" in
+  // next.config.ts), so `npm run build` writes plain files to out/.
+  // This config makes `npx wrangler deploy` upload those static assets
+  // as-is. Without it, Wrangler auto-detects Next.js and runs the
+  // OpenNext migration, which fails on a static export (it looks for
+  // .next/standalone, which a static export never produces).
+  "name": "bento-test",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

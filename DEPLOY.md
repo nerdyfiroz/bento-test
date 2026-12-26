@@ -41,11 +41,15 @@ In the Cloudflare dashboard, for the `bento-test` Pages project, set:
 
 Then redeploy (or push a new commit — a push to `main` triggers a build).
 
-Do **not** run `wrangler deploy` for this project: that is what triggers
-the OpenNext migration (`wrangler.jsonc`, `open-next.config.ts`,
-`@opennextjs/cloudflare`) and the workerd failure. If Cloudflare ever
-re-adds those files during a deploy, delete them from the repo and
-re-check the settings above.
+Update 2026-12-26: the repo now ships a `wrangler.jsonc` that points
+Wrangler at the static `out/` assets. With that config present,
+`npx wrangler deploy` uploads the static files as-is instead of
+auto-detecting Next.js and running the OpenNext migration, so the
+Workers Builds flow (build `npm run build`, deploy
+`npx wrangler deploy`) works without dashboard changes. Verified with
+`wrangler deploy --dry-run` (39 asset files, no OpenNext). Still do
+not add `open-next.config.ts` or `@opennextjs/cloudflare` — a static
+export has no `.next/standalone` for OpenNext to bundle.
 
 ## Verify locally
 
